@@ -84,7 +84,7 @@ box-shadow:0 0 0 10px #111214,0 0 0 11px #2a2b30,0 24px 60px #000c;transition:ba
 
   <div class="card" id="nobt">
     <div class="lab">Bluetooth isn't available in this browser.<small>Use Chrome on Android, or Chrome or Edge on a
-    computer. On an iPhone, use the watch's own page instead: join the same Wi-Fi and open http://deskcat.local</small></div>
+    computer. On an iPhone, use the watch's own page instead: join the same Wi-Fi and open http://casper.local</small></div>
   </div>
 
   <div class="conn" id="connbar">
@@ -284,9 +284,9 @@ function onNotify(e) {
 function sendTime() { send({time: Math.floor(Date.now() / 1000), offset: -new Date().getTimezoneOffset() * 60}); }
 async function connect() {
   try {
-    msg("Pick your watch (Claude-Cat-...) in the list.");
+    msg("Pick your watch (Claude-Casper-...) in the list.");
     if (!dev) {
-      dev = await navigator.bluetooth.requestDevice({filters: [{namePrefix: "Claude-Cat"}, {namePrefix: "DeskCat"}, {namePrefix: "Casper"}],
+      dev = await navigator.bluetooth.requestDevice({filters: [{namePrefix: "Claude-Casper"}, {namePrefix: "Claude-Cat"}, {namePrefix: "Casper"}],
         optionalServices: [SVC]});
       dev.addEventListener("gattserverdisconnected", () => {
         setC = stateC = null; $("connect").textContent = "Reconnect"; $("connbar").classList.remove("hidden");
